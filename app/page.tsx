@@ -9,7 +9,12 @@ export default function Sala() {
   const [platos, setPlatos] = useState<string[]>([]);
   const [enviados, setEnviados] = useState<string[]>([]);
 
-  function enviar() {
+  async function enviar() {
+    const res = await fetch("/api/pedidos", {
+      method: "POST",
+      body: JSON.stringify({ mesa, platos }),
+    });
+    if (!res.ok) return alert("No se pudo enviar el pedido");
     setEnviados([...enviados, `Mesa ${mesa}: ${platos.join(", ")}`]);
     setPlatos([]);
   }
