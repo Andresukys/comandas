@@ -22,6 +22,7 @@ export default function Cocina() {
   async function cambiar(id: number, estado: string) {
     await fetch("/api/pedidos", {
       method: "PATCH",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, estado }),
     });
     cargar();

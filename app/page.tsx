@@ -12,6 +12,7 @@ export default function Sala() {
   async function enviar() {
     const res = await fetch("/api/pedidos", {
       method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ mesa, platos }),
     });
     if (!res.ok) return alert("No se pudo enviar el pedido");
