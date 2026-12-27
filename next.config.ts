@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  async rewrites() {
+    return [
+      { source: "/api/:path*", destination: "http://localhost:8080/api/:path*" },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -18,3 +23,4 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
