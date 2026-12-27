@@ -6,7 +6,7 @@ Aplicación web para enviar pedidos desde la sala de un restaurante a la cocina.
 
 - **Sala:** elegir mesa, añadir platos y enviar el pedido.
 - **Cocina:** ver los pedidos (se actualiza cada 3 segundos) y marcarlos como pendiente, preparando o listo.
-- **API:** `GET`, `POST` y `PATCH` en `/api/pedidos`.
+- **API REST** en Java: `GET`, `POST` y `PATCH` en `/api/pedidos`.
 
 ## Capturas
 
@@ -18,15 +18,28 @@ Aplicación web para enviar pedidos desde la sala de un restaurante a la cocina.
 
 ## Tecnologías
 
-Next.js · React · TypeScript · Tailwind CSS
+- **Web:** Next.js, React, TypeScript y Tailwind CSS
+- **Servidor:** Java 21 y Spring Boot
 
 ## Cómo ejecutarlo
 
-Necesitas Node.js instalado.
+Necesitas Node.js y un JDK 21 o superior.
 
 ```bash
 git clone https://github.com/Andresukys/comandas.git
 cd comandas
+```
+
+**Servidor** (puerto 8080), en una terminal:
+
+```bash
+cd backend
+./mvnw spring-boot:run      # En Windows: .\mvnw.cmd spring-boot:run
+```
+
+**Web**, en otra terminal desde la carpeta `comandas`:
+
+```bash
 npm install
 npm run dev
 ```
@@ -39,7 +52,7 @@ npm run dev
 - Los pedidos se guardan en memoria y se borran al reiniciar el servidor.
 - Guardarlos en PostgreSQL.
 - Validar los datos que recibe la API.
-- Publicar una demo.
+- Añadir pruebas y publicar una demo.
 
 ## Autor
 
