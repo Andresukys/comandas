@@ -19,11 +19,12 @@ Aplicación web para enviar pedidos desde la sala de un restaurante a la cocina.
 ## Tecnologías
 
 - **Web:** Next.js, React, TypeScript y Tailwind CSS
-- **Servidor:** Java 21 y Spring Boot
+- **Servidor:** Java 21, Spring Boot y Spring Data JPA
+- **Base de datos:** PostgreSQL
 
 ## Cómo ejecutarlo
 
-Necesitas Node.js y un JDK 21 o superior.
+Necesitas Node.js, un JDK 21 o superior y PostgreSQL con una base de datos llamada `comandas`. El servidor lee la contraseña del usuario `postgres` de la variable de entorno `DB_PASSWORD` (en PowerShell: `$env:DB_PASSWORD="tu_contraseña"`).
 
 ```bash
 git clone https://github.com/Andresukys/comandas.git
@@ -49,8 +50,6 @@ npm run dev
 
 ## Limitaciones y próximos pasos
 
-- Los pedidos se guardan en memoria y se borran al reiniciar el servidor.
-- Guardarlos en PostgreSQL.
 - Validar los datos que recibe la API.
 - Añadir pruebas y publicar una demo.
 
