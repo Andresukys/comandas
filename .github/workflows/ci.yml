@@ -47,3 +47,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up -d --build
+      - name: Comprueba que la web llega al servidor y a la base de datos
+        run: |
+          curl --fail --retry 30 --retry-delay 3 --retry-all-errors http://localhost:3000/api/pedidos
+          curl --fail -H "Content-Type: application/json" -d '{"mesa":2,"platos":["Agua"]}' http://localhost:3000/api/pedidos
+      - if: failure()
+        run: docker compose logs

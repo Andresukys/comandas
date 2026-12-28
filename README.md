@@ -24,6 +24,18 @@ Aplicación web para enviar pedidos desde la sala de un restaurante a la cocina.
 
 ## Cómo ejecutarlo
 
+### Con Docker
+
+Solo necesitas Docker:
+
+```bash
+docker compose up --build
+```
+
+Abre http://localhost:3000 (sala) y http://localhost:3000/cocina.
+
+### Sin Docker
+
 Necesitas Node.js, un JDK 21 o superior y PostgreSQL con una base de datos llamada `comandas`. El servidor lee la contraseña del usuario `postgres` de la variable de entorno `DB_PASSWORD` (en PowerShell: `$env:DB_PASSWORD="tu_contraseña"`).
 
 ```bash
